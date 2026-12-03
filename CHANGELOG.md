@@ -12,6 +12,10 @@ Notable user-facing changes. Format: [Keep a Changelog](https://keepachangelog.c
 
 - Cool and mute the coast pier wood tones to fit the maritime scene. Preserve its silhouette, dimensions, detail, other platforms and animation. Colors are adjusted while generating SVG, with no animation-time filters.
 
+### Security
+
+- Update the transitive development dependency cross-spawn to patched 7.1.2 (GHSA-ghv9-86vm-4v8m).
+
 ## [2.8.5] - 2026-11-27
 
 ### Fixed
