@@ -1,7 +1,7 @@
 {
   "project": "Commando Activity",
-  "version": "2.8.5",
-  "previous_version": "2.8.4",
+  "version": "2.8.6",
+  "previous_version": "2.8.5",
   "status": "stable",
   "publication": "daily-rotation",
   "settings": "commando-settings.json",
@@ -69,11 +69,12 @@
     "2.8.2 separates pure domain logic, transport, rendering and publication; it retains the optimized 2.8.1 render contract.",
     "2.8.3 inventories artwork provenance and adds review checks; it does not claim completed artwork clearance or enabled repository settings.",
     "2.8.4 dedicates owner-declared original artwork under CC0-1.0, retaining scoped MIT code licensing and the exact optimized render contract.",
-    "2.8.5 extends the existing backdrop behind the scene to remove a subpixel seam below the profile title; HUD geometry, artwork and animation remain unchanged."
+    "2.8.5 extends the existing backdrop behind the scene to remove a subpixel seam below the profile title; HUD geometry, artwork and animation remain unchanged.",
+    "2.8.6 cools and mutes the coast pier wood palette; all geometry, source artwork, other terrain and animation timing remain unchanged."
   ],
   "source_repository": "0w1Max/commando-activity",
   "artwork_approved_on": "2026-11-24",
-  "released_on": "2026-11-27",
+  "released_on": "2026-12-03",
   "origin_repository": "0w1Max/0w1Max",
   "origin_commit": "4a49b871fb219a46397a8ba671a2497338553b39"
 }
