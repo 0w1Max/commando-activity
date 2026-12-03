@@ -33,6 +33,9 @@ const load = (p) =>
         },
   );
   const missionModule = await import(pathToFileURL(path.join(root, 'src/domain/mission.mjs')).href);
+  const { weatherCoastPier } = await import(
+    pathToFileURL(path.join(root, 'src/art/coast-palette.mjs')).href
+  );
   const results = [];
   try {
     for (const location of ['desert', 'industrial', 'temple', 'coast']) {
@@ -43,7 +46,7 @@ const load = (p) =>
         locationOverride: location,
         seedOverride: 5,
       };
-      // Apply only the approved v2.8.5 backdrop extension to the old reference.
+      // Apply only the approved backdrop extension and coast pier palette to the reference.
       // Everything else, including every animation frame, must still match v2.8.1.
       const before = old.renderSvg(input);
       const height = before.match(/viewBox="0 -32 1200 (\d+)"/)[1];
@@ -52,7 +55,10 @@ const load = (p) =>
         (_, start, end) => start + height + end,
       );
       if (expected === before) throw Error('Unexpected reference backdrop');
-      const svgs = [expected, now.renderSvg(input)];
+      const svgs = [
+        location === 'coast' ? weatherCoastPier(expected) : expected,
+        now.renderSvg(input),
+      ];
       fs.writeFileSync(out + '/' + location + '-before.svg', svgs[0]);
       fs.writeFileSync(out + '/' + location + '-after.svg', svgs[1]);
       for (const [width, dpr] of [

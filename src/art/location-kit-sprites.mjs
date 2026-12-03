@@ -1,4 +1,5 @@
 import { loadPixelSprites } from './pixel-sprites.mjs';
+import { weatherCoastPier } from './coast-palette.mjs';
 import { LOCATION_KITS } from '../domain/location-kits.mjs';
 
 const art = Object.fromEntries(
@@ -11,10 +12,12 @@ export function locationKitTerrain(location) {
   return [
     kit.obstacles,
     kit.platforms,
-    (names) =>
-      sprites
+    (names) => {
+      const definitions = sprites
         .definitions(names)
-        .replaceAll('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMax meet"'),
+        .replaceAll('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMax meet"');
+      return location === 'coast' ? weatherCoastPier(definitions) : definitions;
+    },
     sprites.sprite,
   ];
 }
